@@ -1,14 +1,16 @@
 [
   {
     "title": "Obelisk – LA",
-    "date": "2026-11-21",
+    "date": "2026-12-31",
     "city": "LA",
     "genre": "Goth",
     "venue": "Obelisk",
     "address": "Downtown LA",
     "note": "All-vinyl goth night. 10pm–2am.",
     "url": "#",
-    "image": "img/obelisk-flyer.jpg"
+    "image": "img/obelisk-flyer.jpg",
+    "mediaType": "image",
+    "video": ""
   },
   {
     "title": "Bar Sinister – LA",
@@ -41,6 +43,8 @@
     "address": "Las Vegas Strip",
     "note": "Industrial & goth crossover event.",
     "url": "#",
-    "image": "img/placeholder.jpg"
+    "image": "img/obelisk-flyer.jpg",
+    "mediaType": "image",
+    "video": ""
   }
 ]
