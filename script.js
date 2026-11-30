@@ -232,9 +232,10 @@ function updateFlyer() {
   // enable flip on click
   const flipRoot = document.getElementById("flyer-flip-main");
   if (flipRoot) {
-    flipRoot.addEventListener("click", () => {
-      flipRoot.classList.toggle("is-back");
-    });
+  flipRoot.addEventListener("click", (e) => {
+    if (e.target.closest("a, button, video")) return;
+    flipRoot.classList.toggle("is-back");
+  });
   }
 }
 
