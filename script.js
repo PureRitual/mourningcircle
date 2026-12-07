@@ -189,18 +189,22 @@ function updateFlyer() {
   const note = best.note || "";
   const url  = best.url  || "#";
   const image = best.image || ""; // optional field
+  const mediaType = best.mediaType || "image";
+  const video = best.video || "";
 
   flyerEl.innerHTML = `
     <div class="flyer-flip" id="flyer-flip-main">
       <div class="flyer-flip-inner">
         <!-- FRONT: image side -->
         <div class="flyer-face flyer-front">
-          <div class="flyer-image-frame ${image ? "has-image" : ""}">
-            ${image
-              ? `<img src="${image}" alt="Flyer for ${best.title}" class="flyer-preview-img" />`
-              : `<div class="flyer-front-hint">No flyer image uploaded yet.</div>`
-            }
-          </div>
+  <div class="flyer-image-frame ${(image || video) ? "has-image" : ""}">
+    ${mediaType === "video" && video
+      ? `<video src="${video}" poster="${image}" class="flyer-preview-img" autoplay muted loop playsinline></video>`
+      : image
+        ? `<img src="${image}" alt="Flyer for ${best.title}" class="flyer-preview-img" />`
+        : `<div class="flyer-front-hint">No flyer image uploaded yet.</div>`
+    }
+  </div>
           <p class="flyer-front-hint-small">Click the flyer to see details.</p>
         </div>
 
@@ -233,7 +237,7 @@ function updateFlyer() {
   const flipRoot = document.getElementById("flyer-flip-main");
   if (flipRoot) {
   flipRoot.addEventListener("click", (e) => {
-    if (e.target.closest("a, button, video")) return;
+    if (e.target.closest("a, button")) return;
     flipRoot.classList.toggle("is-back");
   });
   }
