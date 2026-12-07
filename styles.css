@@ -400,3 +400,12 @@ background: radial-gradient(80% 60% at 50% 0%, #101016 0%, #0b0b0c 70%);
   border-color: #3a3450;
   box-shadow: 0 0 18px rgba(160, 140, 255, 0.25);
 }
+
+/* --- Video flyer styling --- */
+video.flyer-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
