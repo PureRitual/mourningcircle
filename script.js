@@ -238,7 +238,18 @@ function updateFlyer() {
   if (flipRoot) {
   flipRoot.addEventListener("click", (e) => {
     if (e.target.closest("a, button")) return;
-  const isBack = flipRoot.classList.toggle("is-back");
+
+const isBack = flipRoot.classList.toggle("is-back");
+const flyerVideo = flipRoot.querySelector("video");
+
+if (flyerVideo) {
+  if (isBack) {
+    flyerVideo.pause();
+  } else {
+    flyerVideo.play().catch(() => {});
+  }
+}
+
   const flyerVideo = flipRoot.querySelector("video");
   
   if (flyerVideo) {
