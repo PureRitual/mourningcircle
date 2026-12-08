@@ -249,16 +249,7 @@ if (flyerVideo) {
     flyerVideo.play().catch(() => {});
   }
 }
-
-  const flyerVideo = flipRoot.querySelector("video");
-  
-  if (flyerVideo) {
-    if (isBack) {
-      flyerVideo.pause();
-    } else {
-      flyerVideo.play().catch(() => {});
-    }
-  }    
+   
   });
   }
 }
