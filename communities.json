@@ -1,0 +1,88 @@
+
+{
+  "maxEventInterests": 3,
+  "communities": [
+    {
+      "id": "goth",
+      "name": "Goth & Alternative",
+      "enabled": true,
+      "interests": [
+        "Goth",
+        "Goth Rock",
+        "Industrial",
+        "Darkwave",
+        "Coldwave",
+        "Deathrock",
+        "Post-punk",
+        "EBM",
+        "Synthpop",
+        "Witch House",
+        "Cybergoth"
+      ]
+    },
+    {
+      "id": "festival",
+      "name": "Festival & Immersive Culture",
+      "enabled": false,
+      "interests": [
+        "Burner",
+        "Wastelander",
+        "Neotropolis",
+        "Cyberpunk",
+        "Steampunk"
+      ]
+    },
+    {
+      "id": "dance",
+      "name": "Electronic & Dance",
+      "enabled": false,
+      "interests": [
+        "House",
+        "Techno",
+        "Trance",
+        "Drum & Bass",
+        "Dubstep",
+        "Hardcore"
+      ]
+    },
+    {
+      "id": "roleplaying",
+      "name": "Fantasy & Roleplaying",
+      "enabled": false,
+      "interests": [
+        "Dungeons & Dragons",
+        "Vampire: The Masquerade",
+        "LARP",
+        "Renaissance Faire",
+        "Cosplay",
+        "Tabletop RPG"
+      ]
+    },
+    {
+      "id": "occult",
+      "name": "Witchcraft & Occult",
+      "enabled": false,
+      "interests": [
+        "Tarot",
+        "Paganism",
+        "Witchcraft",
+        "Metaphysical",
+        "Rituals",
+        "Occult Studies"
+      ]
+    },
+    {
+      "id": "arts",
+      "name": "Arts & Literature",
+      "enabled": false,
+      "interests": [
+        "Poetry",
+        "Visual Arts",
+        "Performance Art",
+        "Dark Literature",
+        "Alternative Fashion"
+      ]
+    }
+  ]
+}
+D
