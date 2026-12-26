@@ -35,17 +35,24 @@
               <label for="city">City</label><br />
               <input id="city" name="city" type="text" placeholder="LA, Phoenix, Vegas…" required style="width:100%; padding:.4rem;" />
             </div>
-            <div style="flex:1 1 140px;">
-              <label for="genre">Genre / night type</label><br />
-              <select id="genre" name="genre" required style="width:100%; padding:.4rem;">
-                <option value="">Select…</option>
-                <option>Goth</option>
-                <option>Industrial</option>
-                <option>Darkwave</option>
-                <option>EBM</option>
-                <option>Synth / Other</option>
-              </select>
-            </div>
+         
+        </div>
+
+        <div style="margin-bottom:.75rem;">
+          <fieldset style="border:1px solid #2b2c33; border-radius:8px; padding:.75rem;">
+            <legend>Community &amp; Genres</legend>
+        
+            <p id="genre-count" style="font-size:.85rem; opacity:.8;" aria-live="polite">
+              Loading interests...
+            </p>
+        
+            <div id="community-options"></div>
+        
+            <p style="font-size:.8rem; opacity:.7;">
+              Select the interests that best represent your event.
+            </p>
+          </fieldset>
+
           </div>
 
           <div style="margin-bottom:.75rem;">
@@ -150,6 +157,101 @@
 
       let lastImageUrl = null;
 
+                
+// --- Community and interest selection ---
+const communityOptions = document.getElementById('community-options');
+const genreCount = document.getElementById('genre-count');
+
+let maxEventInterests = 3;
+let communitiesReady = false;
+
+function getSelectedInterests() {
+  return Array.from(
+    communityOptions.querySelectorAll('input:checked')
+  ).map(input => input.value);
+}
+
+function updateGenreSelection() {
+  const selected = getSelectedInterests();
+  const inputs = communityOptions.querySelectorAll('input');
+
+  inputs.forEach(input => {
+    input.disabled =
+      selected.length >= maxEventInterests && !input.checked;
+  });
+
+  genreCount.textContent =
+    `${selected.length} of ${maxEventInterests} interests selected`;
+}
+
+async function loadCommunities() {
+  try {
+    const response = await fetch('communities.json');
+
+    if (!response.ok) {
+      throw new Error('Unable to load communities');
+    }
+
+    const data = await response.json();
+    maxEventInterests = data.maxEventInterests || 3;
+
+    communityOptions.innerHTML = '';
+
+    data.communities
+      .filter(community => community.enabled)
+      .forEach(community => {
+        const group = document.createElement('div');
+        group.style.marginBottom = '.75rem';
+
+        const heading = document.createElement('h4');
+        heading.textContent = community.name;
+        group.appendChild(heading);
+
+        const grid = document.createElement('div');
+        grid.style.display = 'grid';
+        grid.style.gridTemplateColumns =
+          'repeat(auto-fit, minmax(140px, 1fr))';
+        grid.style.gap = '.5rem';
+
+        community.interests.forEach(interest => {
+          const label = document.createElement('label');
+          const checkbox = document.createElement('input');
+
+          checkbox.type = 'checkbox';
+          checkbox.name = 'interests';
+          checkbox.value = interest;
+          checkbox.dataset.community = community.id;
+
+          checkbox.addEventListener(
+            'change', updateGenreSelection
+          );
+
+          label.appendChild(checkbox);
+          label.appendChild(
+            document.createTextNode(' ' + interest)
+          );
+
+          grid.appendChild(label);
+        });
+
+        group.appendChild(grid);
+        communityOptions.appendChild(group);
+      });
+
+    communitiesReady = true;
+    updateGenreSelection();
+
+  } catch (error) {
+    communitiesReady = false;
+    genreCount.textContent =
+      'Unable to load interests. Please refresh.';
+    console.error(error);
+  }
+}
+
+loadCommunities();
+
+
       function openModal() {
         if (!modal) return;
         modal.classList.add('show');
@@ -175,7 +277,26 @@
           const title = document.getElementById('title').value.trim() || 'Untitled event';
           const date  = document.getElementById('date').value;
           const city  = document.getElementById('city').value.trim() || 'City';
-          const genre = document.getElementById('genre').value || 'Genre';
+          
+            if (!communitiesReady) {
+              alert('Interests are not available yet. Please refresh.');
+              return;
+            }
+            
+            const selectedInterests = getSelectedInterests();
+            
+            if (selectedInterests.length === 0) {
+              alert('Please select at least one interest.');
+              return;
+            }
+            
+            if (selectedInterests.length > maxEventInterests) {
+              alert(`Please select no more than ${maxEventInterests} interests.`);
+              return;
+            }
+            
+            const genre = selectedInterests.join(' / ');
+
           const venue = document.getElementById('venue').value.trim() || 'Venue';
           const note  = document.getElementById('note').value.trim() || 'Description coming soon.';
           const fileInput = document.getElementById('flyer');
